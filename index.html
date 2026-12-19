@@ -2,7 +2,13 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#04222e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Derin Üs: Hain Kim?</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:Trebuchet MS,sans-serif}
@@ -94,10 +100,18 @@ h2{animation:pop .5s both}.alarm{color:#ff6b75;text-shadow:0 0 18px #f00}
 #fld{background:repeating-linear-gradient(90deg,#0003 0 2px,transparent 2px 14px),repeating-linear-gradient(0deg,#0003 0 2px,transparent 2px 14px),radial-gradient(#245,#021)}
 .deb{animation:wob 1.2s infinite alternate}
 #tb svg{border-radius:12px;box-shadow:0 0 0 3px #0008}
+#hud{top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px))}
+#btns{right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#home{right:calc(8px + env(safe-area-inset-right,0px));top:calc(8px + env(safe-area-inset-top,0px))}
+#rot{display:none;position:fixed;top:0;left:0;right:0;z-index:20;text-align:center;background:#ffd166;color:#132;padding:6px;font-size:14px;pointer-events:none;animation:fade 7s forwards}
+@keyframes fade{70%{opacity:1}to{opacity:0;visibility:hidden}}
+@media(orientation:portrait) and (pointer:coarse){#rot{display:block}}
+@media(max-height:500px){#modal h1{font-size:28px}#modal p{margin:0}#modal button{padding:7px 12px;font-size:15px}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="rot">📱 Daha rahat oynamak için telefonu yan çevir</div>
 <div id="hud"><div id="info"></div><div id="bar"><div></div><span></span></div><div id="list"></div></div>
 <div id="btns">
 <button id="talk">💬<br>Sohbet</button>
@@ -140,8 +154,8 @@ let st;const save=()=>{try{localStorage.setItem('derinus',JSON.stringify(S))}cat
 const HATS=['Yok','Silindir','Taç','Bere','Dalgıç gözlüğü','Kulaklık','Fiyonk','Parti şapkası','Kovboy','Korsan','Büyücü','Hale','Boynuz','Mezuniyet','Çiçek','Aşçı','Anten'];
 const FACES=['Yok','Güneş gözlüğü','Bıyık','Sakal','Maske','Monokl','Palyaço burnu'];
 const PET={'Balık':'🐠','Ahtapot':'🐙','Yengeç':'🦀','Kaplumbağa':'🐢','Köpekbalığı':'🦈','Yunus':'🐬','Balon balığı':'🐡'},PETS=['Yok',...Object.keys(PET)];
-let anim=null,pv,queue=[],fx=[],ON=null,RMD={},myv=null,mid=0;
-const touch=matchMedia('(pointer:coarse)').matches;
+let anim=null,pv,queue=[],fx=[],ON=null,RMD={},myv=null,mid=0,dip=null;
+const touch=matchMedia('(pointer:coarse)').matches,standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
 const PRICE={Silindir:150,Taç:600,Bere:80,'Dalgıç gözlüğü':200,Kulaklık:180,Fiyonk:100,'Parti şapkası':80,Kovboy:250,Korsan:300,Büyücü:350,Hale:500,Boynuz:250,Mezuniyet:300,Çiçek:120,Aşçı:150,Anten:200,'Güneş gözlüğü':150,Bıyık:60,Sakal:100,Maske:60,Monokl:200,'Palyaço burnu':120,Balık:300,Ahtapot:400,Yengeç:350,Kaplumbağa:450,Köpekbalığı:900,Yunus:800,'Balon balığı':500};
 const price=(key,v)=>v==='Yok'||v===COL[0]?0:key=='color'?60:PRICE[v];
 const has=(key,v)=>!price(key,v)||S.own.includes(key+v);
@@ -187,7 +201,7 @@ function seat(){
   anim=null;queue=[];bodies=[];cool=15;work=0;keys={};joy=null;
 }
 function start(){
-  document.body.className='';if(touch)document.documentElement.requestFullscreen?.()?.catch(()=>{});
+  document.body.className='';if(touch)document.documentElement.requestFullscreen?.()?.then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
   if(ON&&ON.P){setMap(ON.map);P=ON.P;me=P[0];me.tasks=[...spots].sort(()=>Math.random()-.5).slice(0,4);emergency=1;seat();state='card'}else{
   const u=S.setup;setMap(u.map);
   const cs=COL.filter(c=>c!==S.color),nm=[S.name,...BOTS.filter(n=>low(n)!=low(S.name)).slice(0,u.n-1)];
@@ -204,7 +218,7 @@ function show(html,buttons,lobby){
 function resume(){$('modal').style.display='none';state='play';for(const p of P){p.born=last;if(p.alive)burst(p.x,p.y,'#8fe8ff',14,90)}}
 function menu(){
   state='menu';joy=null;keys={};queue=[];anim=null;closeTask();document.body.className='menu';if(!S.name)return account(1);
-  show('<h1>Derin Üs</h1><p>Aramızda bir hain var.</p><div class="coin">🪙 '+S.coins+'</div>',[['▶ Çevrimdışı oyna',setup],['🌐 Çevrimiçi oyna',online],['⚙️ Ayarlar',settings],['🛒 Dükkan',shop],['👤 '+S.name,account]],true);
+  show('<h1>Derin Üs</h1><p>Aramızda bir hain var.</p><div class="coin">🪙 '+S.coins+'</div>',[['▶ Çevrimdışı oyna',setup],['🌐 Çevrimiçi oyna',online],['⚙️ Ayarlar',settings],['🛒 Dükkan',shop],['👤 '+S.name,account],...(standalone?[]:[['📲 Uygulamayı yükle',installUI]])],true);
 }
 function setup(){
   const u=S.setup,mx=Math.max(1,Math.min(3,(u.n-1)>>1));if(u.imp>mx)u.imp=mx;
@@ -359,6 +373,10 @@ function leaveRoom(){
     if(o.host){put('rooms/'+o.id,null).catch(()=>{});put('lobby/'+o.id,null).catch(()=>{})}
   }
   menu();
+}
+function installUI(){
+  if(dip)return dip.prompt();
+  show('<h2>Uygulama gibi yükle</h2><p>Android Chrome: sağ üstteki ⋮ menüsü → "Uygulamayı yükle" ya da "Ana ekrana ekle".<br>iPhone Safari: Paylaş ⬆️ → "Ana Ekrana Ekle".<br>Ana ekrandaki simgeden açınca adres çubuğu olmadan tam ekran açılır.</p>',[['Geri',menu]],true);
 }
 function settings(){
   const row=(k,t,a,b)=>`<label>${t}<input type="range" data-k="${k}" min="${a}" max="${b}" step="0.1" value="${S[k]}"></label>`;
@@ -842,6 +860,8 @@ $('use').onpointerdown=()=>{keys.e=true;doUse()};
 $('use').onpointercancel=$('use').onpointerup=$('use').onpointerleave=()=>keys.e=false;
 $('home').onclick=leaveRoom;$('tx').onclick=closeTask;oncontextmenu=e=>e.preventDefault();$('talk').onclick=openChat;$('send').onclick=send;
 menu();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
 requestAnimationFrame(loop);
 </script>
 </body>
