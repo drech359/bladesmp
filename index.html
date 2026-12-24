@@ -387,17 +387,17 @@ function sub2(g,x,y,off){
   g.fillStyle='#55767f';g.beginPath();g.ellipse(x,y,130,48,0,0,7);g.fill();g.fillRect(x-20,y-80,46,40);g.fillRect(x+120,y-30,14,60);
   for(let i=0;i<4;i++){g.fillStyle=off?'#123':'#ffe28a';g.beginPath();g.arc(x-66+i*42,y,12,0,7);g.fill()}
 }
-function room(g,c){g.fillStyle=c;g.fillRect(0,0,640,360);g.fillStyle='#0006';g.fillRect(0,270,640,90);for(let i=0;i<5;i++){g.strokeStyle='#8ab';g.lineWidth=6;g.beginPath();g.arc(70+i*125,90,30,0,7);g.stroke()}}
+function stRoom(g,c){g.fillStyle=c;g.fillRect(0,0,640,360);g.fillStyle='#0006';g.fillRect(0,270,640,90);for(let i=0;i<5;i++){g.strokeStyle='#8ab';g.lineWidth=6;g.beginPath();g.arc(70+i*125,90,30,0,7);g.stroke()}}
 const STORY=[
  ['Denizin derinliklerini araştırmak isteyen bir grup vardı. Hiçbir bakanlık ya da kurum onları onaylamamıştı.',(g,t)=>{backdrop(g,t);sub2(g,320+Math.sin(t)*8,180)}],
- ['Adları D.A.O.G. idi: Deniz Altı Araştırmacılık ve Onay İstek Gayreti.',(g,t)=>{room(g,'#24505c');g.fillStyle='#ffd166';g.font='bold 54px sans-serif';g.fillText('D.A.O.G.',320,190);['Erkek 1','Kız 1','Erkek 2','Erkek 3'].forEach((c,i)=>hero(g,170+i*100,285,1.7,c,{},'j'))}],
+ ['Adları D.A.O.G. idi: Deniz Altı Araştırmacılık ve Onay İstek Gayreti.',(g,t)=>{stRoom(g,'#24505c');g.fillStyle='#ffd166';g.font='bold 54px sans-serif';g.fillText('D.A.O.G.',320,190);['Erkek 1','Kız 1','Erkek 2','Erkek 3'].forEach((c,i)=>hero(g,170+i*100,285,1.7,c,{},'j'))}],
  ['Bir gün denizin altını araştırıp tarih yazmak istediler. İndiler, indiler...',(g,t)=>{backdrop(g,t*3,1);sub2(g,320,Math.min(250,60+t*30));g.fillStyle='#fff';g.font='bold 30px sans-serif';g.fillText(Math.min(3000,t*420|0)+' m',560,40)}],
  ['Ama 3000 metrenin altında denizaltı birden duruverdi.',(g,t)=>{backdrop(g,0,1);sub2(g,320+(t<1?Math.sin(t*60)*7:0),200,Math.sin(t*12)>0||t>2);g.fillStyle='#f55';g.font='bold 40px sans-serif';g.fillText('3000 m',320,60)}],
- ['Bunun tek sebebi, soytarının itaat ettiği patronuydu. Soytarıyı denizaltı grubuna sızdıran oydu.',(g,t)=>{room(g,'#1a0d22');g.fillStyle='#000';g.beginPath();g.arc(470,120,60,0,7);g.fill();g.fillRect(400,170,140,130);g.fillStyle='#f22';g.fillRect(445,110,14,6);g.fillRect(482,110,14,6);hero(g,180,280,2.6,'Erkek 3',{hat:'Altın Kapüşon'})},'p'],
- ['Hain ise dışlandığı için diğerlerine ihanet etmeyi planlayan kişiydi.',(g,t)=>{room(g,'#3a1820');['Erkek 2','Kız 1','Erkek 5'].forEach((c,i)=>hero(g,90+i*80,280,1.8,c));hero(g,520,280,2.2,'Erkek 8',{hat:'Ninja Maskesi',dir:-1})}],
- ['Ajan bir soytarı olduğunu biliyordu. Ama bir hain olduğundan tam emin değildi.',(g,t)=>{room(g,'#13303f');hero(g,320,285,2.8,'Erkek 4',{hat:'Gözlük'});g.font='50px sans-serif';g.fillText('❓',220+Math.sin(t*2)*15,160);g.fillText('🔍',420,170+Math.sin(t*3)*12)}],
- ['Soytarı bütün motorları durdurdu, kabloları bozdu ve zaman kazandı. Sonra gizli odayı açmaya gitti.',(g,t)=>{room(g,'#2b2f22');hero(g,80+t*55%460,285,2.2,'Erkek 3',{hat:'Altın Kapüşon'},t*9);for(let i=0;i<12;i++){g.fillStyle=Math.random()<.5?'#ff0':'#f80';g.fillRect(540+Math.random()*50,200+Math.random()*60,5,5)}}],
- ['Ama her şey burada bitmiyor. Asıl amacı denizaltını havaya uçurmak. Bunun yolu da gizli odadan geçiyor.',(g,t)=>{room(g,'#401a12');g.font='90px sans-serif';g.fillText('🚪',320,230);g.fillText('💣',320+Math.sin(t*4)*6,110)}]];
+ ['Bunun tek sebebi, soytarının itaat ettiği patronuydu. Soytarıyı denizaltı grubuna sızdıran oydu.',(g,t)=>{stRoom(g,'#1a0d22');g.fillStyle='#000';g.beginPath();g.arc(470,120,60,0,7);g.fill();g.fillRect(400,170,140,130);g.fillStyle='#f22';g.fillRect(445,110,14,6);g.fillRect(482,110,14,6);hero(g,180,280,2.6,'Erkek 3',{hat:'Altın Kapüşon'})},'p'],
+ ['Hain ise dışlandığı için diğerlerine ihanet etmeyi planlayan kişiydi.',(g,t)=>{stRoom(g,'#3a1820');['Erkek 2','Kız 1','Erkek 5'].forEach((c,i)=>hero(g,90+i*80,280,1.8,c));hero(g,520,280,2.2,'Erkek 8',{hat:'Ninja Maskesi',dir:-1})}],
+ ['Ajan bir soytarı olduğunu biliyordu. Ama bir hain olduğundan tam emin değildi.',(g,t)=>{stRoom(g,'#13303f');hero(g,320,285,2.8,'Erkek 4',{hat:'Gözlük'});g.font='50px sans-serif';g.fillText('❓',220+Math.sin(t*2)*15,160);g.fillText('🔍',420,170+Math.sin(t*3)*12)}],
+ ['Soytarı bütün motorları durdurdu, kabloları bozdu ve zaman kazandı. Sonra gizli odayı açmaya gitti.',(g,t)=>{stRoom(g,'#2b2f22');hero(g,80+t*55%460,285,2.2,'Erkek 3',{hat:'Altın Kapüşon'},t*9);for(let i=0;i<12;i++){g.fillStyle=Math.random()<.5?'#ff0':'#f80';g.fillRect(540+Math.random()*50,200+Math.random()*60,5,5)}}],
+ ['Ama her şey burada bitmiyor. Asıl amacı denizaltını havaya uçurmak. Bunun yolu da gizli odadan geçiyor.',(g,t)=>{stRoom(g,'#401a12');g.font='90px sans-serif';g.fillText('🚪',320,230);g.fillText('💣',320+Math.sin(t*4)*6,110)}]];
 function story(){
   const S_=stage();let i=0,t0=performance.now(),cancel,live=1;amb();
   const close=()=>{live=0;cancel&&cancel();hush();S_.o.remove()};
@@ -416,7 +416,7 @@ function finale(jp){
   U.c.onpointerdown=e=>{const r=U.c.getBoundingClientRect();click&&click((e.clientX-r.left)*640/r.width,(e.clientY-r.top)*360/r.height)};
   const talk=(lines,done)=>{click=null;end=0;let i=-1;const nx=()=>{cancel&&cancel();if(++i>=lines.length){U.btn([]);return done()}const[w,l]=lines[i];
     U.tx.textContent={s:'Soytarı: ',c:'Mürettebat: ',p:'Patron: '}[w]+l;
-    paint=t=>{room(g,'#33151a');hero(g,140,280,2.4,'Erkek 1',{},null);hero(g,230,285,2,'Kız 1');hero(g,500,280+(w==='s'?Math.sin(t*14)*4:0),2.8,'Erkek 3',{hat:'Altın Kapüşon',dir:-1})};
+    paint=t=>{stRoom(g,'#33151a');hero(g,140,280,2.4,'Erkek 1',{},null);hero(g,230,285,2,'Kız 1');hero(g,500,280+(w==='s'?Math.sin(t*14)*4:0),2.8,'Erkek 3',{hat:'Altın Kapüşon',dir:-1})};
     cancel=voice(l,w,nx)};U.btn([['Geç ▶',nx]]);nx()};
   const result=win=>{ // win: mürettebat soytarıyı durdurdu mu
     end=0;click=null;paint=()=>{};
