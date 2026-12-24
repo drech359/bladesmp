@@ -1,4 +1,4 @@
-const C='derinus-v12',A=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./assets/kfuture.ttf','./assets/btn_blue.png','./assets/btn_green.png','./assets/btn_yellow.png','./assets/btn_red.png','./assets/round_blue.png','./assets/round_red.png'];
+const C='derinus-v13',A=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./assets/kfuture.ttf','./assets/btn_blue.png','./assets/btn_green.png','./assets/btn_yellow.png','./assets/btn_red.png','./assets/round_blue.png','./assets/round_red.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{
